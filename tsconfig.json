@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "outDir": "dist",
+    "types": ["node"]
+  },
+  "include": [
+    "app/**/*.ts",
+    "src/**/*.ts",
+    "features/**/*.ts",
+    "integrations/**/*.ts",
+    "cucumber.ts"
+  ]
+}

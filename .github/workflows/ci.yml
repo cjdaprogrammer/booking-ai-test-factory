@@ -1,0 +1,51 @@
+name: Booking AI Test Factory CI
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  quality-and-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: booking
+          POSTGRES_PASSWORD: booking
+          POSTGRES_DB: bookingdb
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U booking -d bookingdb"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run typecheck
+      - name: Initialize database
+        env:
+          DATABASE_URL: postgres://booking:booking@localhost:5432/bookingdb
+        run: npm run db:migrate
+      - name: Start demo app
+        env:
+          DATABASE_URL: postgres://booking:booking@localhost:5432/bookingdb
+          PORT: 3000
+        run: |
+          npm run app > app.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://localhost:3000/health && break || sleep 2; done
+      - name: Run BDD suite
+        env:
+          DATABASE_URL: postgres://booking:booking@localhost:5432/bookingdb
+          BASE_URL: http://localhost:3000
+        run: npm run test:bdd
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: booking-test-reports
+          path: reports/

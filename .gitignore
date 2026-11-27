@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Generated reports and test artifacts
+reports/*
+!reports/.gitkeep
+test-results/
+playwright-report/
+screenshots/actual/
+storage/
+
+# Debug output
+bdd-debug.txt
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local operating system files
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/

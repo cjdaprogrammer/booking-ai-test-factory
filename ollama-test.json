@@ -1,0 +1,15 @@
+{
+  "model": "llama3.2:3b",
+  "stream": false,
+  "format": "json",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Return valid JSON with fields proposedLocator and rationale. You are diagnosing a changed booking button."
+    },
+    {
+      "role": "user",
+      "content": "The expected button is Confirm booking. The actual accessible button is Reserve trip. Suggest a replacement locator and explain why."
+    }
+  ]
+}
