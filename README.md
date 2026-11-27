@@ -1,237 +1,101 @@
 # Booking AI Test Factory
 
-**AI-Assisted QA Automation Framework**
+[![CI](https://github.com/cjdaprogrammer/booking-ai-test-factory/actions/workflows/ci.yml/badge.svg)](https://github.com/cjdaprogrammer/booking-ai-test-factory/actions/workflows/ci.yml)
+![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue)
+![Playwright](https://img.shields.io/badge/Playwright-Automation-2EAD33)
+![Cucumber](https://img.shields.io/badge/BDD-Cucumber.js-23D96C)
+![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-4169E1)
+![Docker](https://img.shields.io/badge/Containers-Docker-2496ED)
+![Zephyr](https://img.shields.io/badge/Test_Management-Zephyr-0052CC)
 
-**Playwright · TypeScript · Cucumber.js · Gherkin · PostgreSQL · Ollama · Zod · Docker · GitHub Actions · Allure · Zephyr Cloud**
+**Playwright | TypeScript | Cucumber.js | Gherkin | Page Object Model | PostgreSQL | Ollama | Docker | GitHub Actions | Allure | Zephyr Cloud**
 
-An AI-assisted booking test automation framework that combines BDD automation, database validation, API testing, visual regression, AI-assisted test planning, and human-reviewed locator repair proposals. It also integrates automated test execution reporting with Zephyr Cloud.
+An AI-assisted booking test automation framework combining behavior-driven development, browser automation, database validation, visual regression testing, and human-reviewed locator repair proposals.
 
 ## Project Overview
 
-Booking AI Test Factory demonstrates how AI-assisted workflows can improve QA automation while maintaining deterministic validation and human oversight.
+Booking AI Test Factory demonstrates how modern QA automation practices can be combined with AI-assisted test planning and diagnostic capabilities.
 
-The framework includes:
+The framework automates booking workflows, validates application behavior and database state, performs visual comparisons, generates Allure reports, and supports publishing test execution results to Zephyr Cloud.
 
-- AI-assisted test planning using Ollama and Llama 3.2.
-- Browser automation using Playwright and TypeScript.
-- BDD scenarios using Cucumber.js and Gherkin.
-- Page Object Model architecture.
-- PostgreSQL database validation.
-- API negative testing.
-- Visual regression testing.
-- Evidence-based locator diagnosis and repair proposals.
-- Allure reporting.
-- Docker-based application and database environments.
-- GitHub Actions CI.
-- Live Zephyr Cloud test execution reporting.
+AI features are designed to assist QA engineers rather than independently change application code or test behavior.
+
+## Key Features
+
+- **Browser Automation:** Playwright-based end-to-end browser testing.
+- **Behavior-Driven Development:** Cucumber.js and Gherkin scenarios.
+- **Page Object Model:** Reusable page-level test abstractions.
+- **Database Validation:** PostgreSQL schema initialization, seed data, and booking-related checks.
+- **AI-Assisted Test Planning:** Ollama integration for generating structured test ideas.
+- **AI-Assisted Diagnostics:** Analysis of test failures and diagnostic information.
+- **Visual Regression:** Screenshot comparison and visual difference reporting.
+- **Human-Reviewed Locator Repair:** Generates locator repair proposals for review instead of automatically modifying test code.
+- **Allure Reporting:** HTML reports and test execution evidence.
+- **Zephyr Cloud Integration:** Explicit test execution publishing with dry-run support.
+- **CI/CD:** GitHub Actions workflow for automated validation.
+
+## Architecture
+
+```text
+                 Booking AI Test Factory
+                           |
+          +----------------+----------------+
+          |                |                |
+      Playwright        Cucumber.js       AI Support
+          |             Gherkin           Ollama
+          |                |                |
+          +----------------+----------------+
+                           |
+                     Page Objects
+                           |
+                    Booking Application
+                           |
+             +-------------+-------------+
+             |             |             |
+         PostgreSQL    Visual Tests   Diagnostics
+             |             |             |
+             +-------------+-------------+
+                           |
+                    Test Execution
+                           |
+          +----------------+----------------+
+          |                |                |
+       Allure          Zephyr Cloud     GitHub Actions
+       Reports         Integration        CI/CD
+```
 
 ## Technology Stack
 
 | Category | Technologies |
 |---|---|
-| Programming | TypeScript, JavaScript |
+| Language | TypeScript |
 | Browser Automation | Playwright |
 | BDD | Cucumber.js, Gherkin |
-| Architecture | Page Object Model |
-| AI | Ollama, Llama 3.2 |
-| Validation | Zod |
+| Design Pattern | Page Object Model |
 | Database | PostgreSQL |
-| API Testing | Playwright APIRequest |
-| Visual Testing | Pixelmatch, PNGJS |
-| Reporting | Allure, Cucumber JSON |
-| Test Management | Jira, Zephyr Cloud REST API |
+| AI Integration | Ollama, Llama 3.2 |
+| Validation | Zod |
 | Containers | Docker, Docker Compose |
+| Reporting | Allure |
+| Test Management | Jira, Zephyr Cloud |
 | CI/CD | GitHub Actions |
 | Runtime | Node.js |
 
-## Key Features
-
-### 1. AI-Assisted Test Planning
-
-- Accepts booking-related testing goals.
-- Generates structured test plans and suggested scenarios.
-- Validates generated output using Zod.
-- Supports deterministic fallback behavior.
-- Separates generated test plans from actual test execution.
-
-### 2. BDD Test Automation
-
-- Implements Gherkin feature files using Cucumber.js.
-- Uses Playwright for browser automation.
-- Applies Page Object Model architecture.
-- Supports positive and negative testing scenarios.
-- Generates Cucumber JSON execution reports.
-
-### 3. API and Database Testing
-
-- Tests booking API validation.
-- Verifies invalid passenger-count rejection.
-- Checks PostgreSQL booking persistence.
-- Validates customer-booking relationships and database constraints.
-
-### 4. Visual Regression Testing
-
-- Captures application screenshots.
-- Compares screenshots against visual baselines.
-- Calculates image differences using Pixelmatch.
-- Reports visual comparison results.
-
-### 5. Human-Reviewed Locator Repair
-
-The locator repair workflow collects browser evidence when an expected locator cannot be found.
-
-Evidence includes:
-
-- Expected accessible name.
-- Observed button names and metadata.
-- Relevant DOM information.
-- Page URL and title.
-- Failure screenshots and trace context.
-
-Workflow:
-
-1. Collect browser evidence.
-2. Filter locator candidates using deterministic rules.
-3. Reject incompatible or unsafe candidates.
-4. Use an optional local LLM to evaluate eligible candidates.
-5. Validate the suggested locator against eligible candidates.
-6. Generate a repair proposal.
-7. Require human approval before changing source code.
-
-**Safety boundary:** The framework generates advisory locator proposals. It does not automatically modify application or test source code.
-
-### 6. Allure Reporting
-
-- Cucumber execution reporting.
-- Test scenario results.
-- Execution durations.
-- Failure evidence.
-- Allure HTML report generation.
-
-### 7. Live Zephyr Cloud Integration
-
-The framework integrates with the Zephyr Cloud REST API to publish automated test execution results.
-
-Features:
-
-- Bearer-token authentication.
-- Existing project and test-cycle verification.
-- Cucumber `@TestCaseKey` tag extraction.
-- Automated status mapping.
-- Execution-time reporting.
-- Execution comments.
-- Dry-run mode before live publishing.
-- Explicit live-upload command.
-
-The integration uses existing Zephyr test cases and test cycles. It does not automatically create duplicate test cases or test cycles.
-
-#### Verified Zephyr Configuration
-
-| Configuration | Value |
-|---|---|
-| Project | `BAITF` |
-| Test cycle | `BAITF-R1` |
-| Test case 1 | `BAITF-T8` |
-| Test case 2 | `BAITF-T7` |
-| Test case 3 | `BAITF-T11` |
-
-#### Verified Live Execution Results
-
-| Test Case | Automated Scenario | Status | Execution ID |
-|---|---|---|---:|
-| BAITF-T8 | Booking creation and PostgreSQL persistence | Pass | 4406203268 |
-| BAITF-T7 | Invalid passenger-count API validation | Pass | 4406203279 |
-| BAITF-T11 | Booking page visual baseline | Pass | 4406203296 |
-
-**Verified result: 3 out of 3 automated executions successfully uploaded to Zephyr and checked in the Zephyr UI.**
-
-## Architecture
-
-```text
-              Booking Testing Goal
-                       |
-                       v
-               AI-Assisted Planner
-                 /           \
-            Ollama       Rule-Based
-                 \           /
-                       |
-                       v
-               Structured Test Plan
-                       |
-                 Human Review
-                       |
-                       v
-              Cucumber.js + Gherkin
-                       |
-                       v
-                 Step Definitions
-                       |
-                       v
-                  Page Objects
-                       |
-                       v
-                   Playwright
-                       |
-          +------------+------------+
-          |            |            |
-          v            v            v
-        Web UI     PostgreSQL    API Tests
-          |            |            |
-          +------------+------------+
-                       |
-                       v
-               Visual Regression
-                       |
-                       v
-               Test Evidence
-                       |
-          +------------+------------+
-          |                         |
-          v                         v
-      Allure Reports          Locator Diagnosis
-                                    |
-                                    v
-                           Deterministic Filtering
-                                    |
-                                    v
-                            Local LLM Evaluation
-                                    |
-                                    v
-                           Repair Proposal JSON
-                                    |
-                                    v
-                              Human Review
-
-              Cucumber JSON Results
-                       |
-                       v
-                 Zephyr Uploader
-                       |
-                       v
-                Dry-Run Validation
-                       |
-                       v
-                 Zephyr Cloud API
-                       |
-                       v
-                Test Execution Records
-```
-
 ## Requirements
 
-- Node.js 22 or later.
-- npm.
-- Docker Desktop with Docker Compose.
-- Git.
-- Optional: Ollama with Llama 3.2.
+- Node.js 22 LTS recommended
+- npm
+- Docker Desktop
+- Git
+- Ollama (for local AI-assisted features)
+- PostgreSQL (provided through Docker Compose)
 
 ## Installation
 
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/cjdaprogrammer/booking-ai-test-factory.git
 cd booking-ai-test-factory
 ```
 
@@ -247,259 +111,298 @@ Install Playwright Chromium:
 npx playwright install chromium
 ```
 
-Create your environment file:
+## Environment Configuration
 
-```cmd
+Create a local `.env` file using the example configuration:
+
+```bash
 copy .env.example .env
 ```
 
-Configure the required environment variables locally.
+Configure the required local settings in `.env`.
 
-## Environment Configuration
+Do not commit `.env` or publish API tokens, passwords, or other credentials.
 
-Example `.env.example`:
+The repository includes `.env.example` as a configuration template.
 
-```ini
-PORT=3000
-BASE_URL=http://localhost:3000
-DATABASE_URL=postgres://booking:booking@localhost:5432/bookingdb
+## Database and Docker Setup
 
-BOOKING_SUBMIT_LABEL=Confirm booking
-
-OLLAMA_BASE_URL=http://localhost:11434
-OLLAMA_MODEL=llama3.2
-
-ZEPHYR_BASE_URL=https://api.zephyrscale.smartbear.com/v2
-ZEPHYR_API_TOKEN=
-ZEPHYR_PROJECT_KEY=BAITF
-ZEPHYR_CYCLE_KEY=BAITF-R1
-```
-
-Never commit your actual `.env` file or API token.
-
-## Running with Docker
-
-Build and start the application and database:
+Start the application environment:
 
 ```bash
-docker compose up --build -d
+docker compose up -d --build
 ```
 
-Check application health:
+Initialize the PostgreSQL schema:
 
 ```bash
-curl http://localhost:3000/health
+npm run db:migrate
 ```
 
-Expected response:
-
-```json
-{
-  "status": "ok",
-  "database": "connected"
-}
-```
-
-Application URL:
-
-`http://localhost:3000`
-
-Stop containers:
+Prepare seed customer data:
 
 ```bash
-docker compose down
+npm run db:seed
 ```
 
-To preserve PostgreSQL data, do not use the `-v` option.
+Expected successful output:
 
-## Test Execution Commands
+```text
+Database schema is ready.
+Seed customer is ready.
+```
 
-| Command | Purpose |
-|---|---|
-| `npm run typecheck` | TypeScript validation |
-| `npm run test:bdd` | Full Cucumber suite |
-| `npm run test:smoke` | Smoke scenarios |
-| `npm run test:visual` | Visual regression scenarios |
-| `npm run report:allure` | Generate Allure HTML report |
+Check running containers:
 
-### Zephyr Integration Commands
+```bash
+docker compose ps
+```
 
-Dry-run:
+## Running the Application
+
+Start the application:
+
+```bash
+npm run app
+```
+
+The default local application URL is:
+
+```text
+http://localhost:3000
+```
+
+The health endpoint can be used to check application and database connectivity:
+
+```text
+http://localhost:3000/health
+```
+
+## Test Execution
+
+Run TypeScript validation:
+
+```bash
+npm run typecheck
+```
+
+Run all BDD scenarios:
+
+```bash
+npm run test:bdd
+```
+
+Run smoke tests:
+
+```bash
+npm run test:smoke
+```
+
+Run visual tests:
+
+```bash
+npm run test:visual
+```
+
+## AI-Assisted Features
+
+### Test Planning
+
+The framework integrates with Ollama to support AI-assisted test planning.
+
+```bash
+npm run agent:plan
+```
+
+The feature demonstrates how an AI model can assist with identifying test ideas and structuring testing scenarios.
+
+### Failure Diagnostics
+
+Run AI-assisted test diagnostics:
+
+```bash
+npm run agent:diagnose
+```
+
+The diagnostic workflow supports analysis of available test failure information.
+
+### Locator Repair Proposals
+
+The framework includes a human-reviewed locator repair workflow.
+
+Instead of silently changing selectors, the system produces proposals that can be inspected and reviewed by a QA engineer before implementation.
+
+This approach keeps automation changes under human control.
+
+## Visual Regression Testing
+
+The project includes screenshot comparison to detect visual differences between expected and actual browser output.
+
+The visual test workflow records comparison results and reports the measured difference.
+
+A successful comparison in the verified local run reported:
+
+```text
+Visual comparison passed: 0.00%
+```
+
+## Allure Reporting
+
+Generate the Allure HTML report:
+
+```bash
+npm run report:allure
+```
+
+The generated report is stored locally under:
+
+```text
+reports/allure-html/
+```
+
+Open the report using an Allure-compatible report viewer.
+
+## Jira and Zephyr Cloud Integration
+
+The project includes a Zephyr Cloud integration for publishing automated test execution results.
+
+Dry-run mode:
 
 ```bash
 npm run zephyr:dry-run
 ```
 
-This verifies the existing Zephyr cycle, mapped test cases, and execution payloads without creating execution records.
-
-Live upload:
+Execute publishing:
 
 ```bash
 npm run zephyr:upload
 ```
 
-This submits automated execution records to the configured Zephyr test cycle.
+Publishing requires correctly configured Zephyr credentials and project settings in the local environment.
 
-**Important:** Live uploads create new execution records. Review the dry-run output before using the live upload command. Avoid rerunning a completed upload unless you intentionally want additional execution records.
-
-## AI Test Planning
-
-Install and start Ollama:
-
-```bash
-ollama pull llama3.2
-ollama serve
-```
-
-Run the test planner:
-
-```bash
-npm run agent:plan -- "As a traveller, book a trip to Tokyo and verify the saved record"
-```
-
-AI planning is optional. The deterministic fallback provides a non-LLM alternative.
-
-## Locator Repair Demonstration
-
-The booking application's submit-button label can be changed to simulate locator drift.
-
-```cmd
-set BOOKING_SUBMIT_LABEL=Reserve my trip
-npm run app
-```
-
-Run the relevant booking test.
-
-When the expected locator cannot be found, the diagnostic workflow can collect evidence and generate a repair proposal.
-
-```bash
-npm run agent:diagnose -- reports/healing/evidence.json
-```
-
-The proposal is saved to:
-
-```text
-reports/healing/locator-proposal.json
-```
-
-The reviewer must inspect the proposed locator and verify its behavior before changing the Page Object.
+The uploader supports an explicit execution mode so that publishing is not performed accidentally during ordinary test runs.
 
 ## Verified Test Results
 
-Latest recorded local verification:
+The following results were observed during the local project validation:
 
 | Validation | Result |
 |---|---|
-| TypeScript typecheck | Passed |
 | Cucumber scenarios | 3 passed |
 | Cucumber steps | 14 passed |
-| Failed Cucumber scenarios | 0 |
-| Pending/undefined steps | 0 |
+| Failed steps | 0 |
+| Pending steps | 0 |
+| Undefined steps | 0 |
 | Visual comparison | 0.00% difference |
-| Cucumber exit code | 0 |
-| Allure report generation | Successful |
-| Zephyr API authentication | Verified |
-| Zephyr cycle and test-case access | Verified |
-| Zephyr live execution uploads | 3 successful |
-| Zephyr UI verification | Successful |
+| TypeScript validation | Passed |
+| Database migration | Passed |
+| Database seeding | Passed |
+| Zephyr publishing | Verified |
+| GitHub Actions | Passed |
 
-These results describe the recorded local test run and the verified Zephyr upload. They do not imply that every possible test scenario has been implemented.
+### Verified Zephyr Executions
 
-## CI/CD
+| Test Case | Execution Status |
+|---|---|
+| BAITF-T8 | Pass |
+| BAITF-T7 | Pass |
+| BAITF-T11 | Pass |
 
-The GitHub Actions workflow performs:
+The three executions were successfully published to Zephyr Cloud and verified in the project test execution interface.
 
-- Dependency installation.
-- Playwright browser installation.
-- TypeScript validation.
-- PostgreSQL initialization.
-- Application startup.
-- BDD test execution.
-- Test report artifact upload.
+## CI/CD Pipeline
 
-The current CI workflow does not automatically upload test executions to Zephyr. Zephyr publishing is performed through the explicit local uploader command.
+GitHub Actions provides automated project validation.
+
+The workflow includes:
+
+1. Dependency installation.
+2. Playwright browser installation.
+3. TypeScript type checking.
+4. PostgreSQL initialization.
+5. Application startup.
+6. Automated BDD execution.
+7. Test report and artifact generation.
+
+The GitHub Actions workflow completed successfully during project validation.
+
+**Important:** The CI workflow does not automatically publish test results to Zephyr Cloud. Zephyr publishing is an explicit operation using the local uploader and configured credentials.
 
 ## Project Structure
 
 ```text
 booking-ai-test-factory/
 |
-+-- app/
-|   `-- Booking demo application
++-- .github/
+|   +-- workflows/
+|       +-- ci.yml
 |
-+-- db/
-|   +-- PostgreSQL schema
-|   +-- migrations
-|   `-- seed data
++-- app/
+|   +-- server.ts
 |
 +-- features/
-|   +-- Gherkin feature files
-|   +-- support/
-|   `-- step-definitions/
+|   +-- BDD feature files
+|
++-- integrations/
+|   +-- zephyr-upload.ts
 |
 +-- src/
 |   +-- agent/
+|   +-- db/
+|   +-- diagnostics/
 |   +-- healing/
-|   +-- pages/
-|   `-- db/
+|   +-- support/
+|   +-- visual/
 |
-+-- integrations/
-|   +-- jira-zephyr.ts
-|   `-- zephyr-upload.ts
++-- tests/
+|   +-- step definitions and test support
 |
-+-- visual/
-|   `-- Visual test snapshots
++-- docs/
 |
 +-- reports/
-|   +-- allure-results/
-|   +-- allure-html/
-|   +-- healing/
-|   `-- failures/
+|   +-- .gitkeep
 |
-+-- .github/
-|   `-- workflows/
-|
-+-- Dockerfile
++-- .env.example
++-- .gitignore
++-- .dockerignore
 +-- docker-compose.yml
 +-- package.json
++-- playwright.config.ts
 +-- tsconfig.json
-+-- cucumber.js
-+-- .env.example
-`-- README.md
++-- README.md
 ```
 
-## Implementation Boundaries
+Generated test reports, Allure results, and diagnostic evidence are stored locally and excluded from Git tracking.
 
-- AI-generated test plans require review before execution.
-- Locator repair is advisory and does not automatically modify source code.
-- Deterministic locator filtering cannot prove business-level equivalence.
-- Visual baselines require review when application behavior or environment changes.
-- Zephyr live publishing is explicitly triggered by the user.
-- The booking application is a demonstration system, not a production travel platform.
+## Engineering and Quality Principles
+
+This project demonstrates:
+
+- Maintainable test automation architecture.
+- Reusable page objects and BDD step definitions.
+- Separation of test logic and application interactions.
+- Database-backed test validation.
+- AI-assisted testing with human oversight.
+- Visual regression validation.
+- Explicit external test management integration.
+- Secure handling of local environment credentials.
+- Automated CI validation.
 
 ## Future Improvements
 
-- Expand BDD scenarios and edge-case coverage.
-- Add dedicated unit tests for locator-repair validation.
-- Add automated API and database test coverage.
-- Improve locator action-intent classification.
-- Add CI artifact retention and historical test trends.
-- Consider an explicitly approved Zephyr publishing workflow in CI.
-- Expand booking workflows and test data coverage.
+- Expand booking workflow and negative test coverage.
+- Add API contract testing.
+- Improve AI-generated test case evaluation.
+- Extend visual regression coverage.
+- Add more database integrity checks.
+- Expand CI execution across browser configurations.
 
-## Resume-Ready Project Entry
+## Resume Project Description
 
 **Booking AI Test Factory — AI-Assisted QA Automation Framework**
 
-*Playwright | TypeScript | Cucumber.js | PostgreSQL | Ollama | Docker | Allure | Zephyr Cloud*
+Designed and implemented an AI-assisted end-to-end testing framework using Playwright, TypeScript, Cucumber.js, PostgreSQL, Ollama, Docker, and GitHub Actions. Implemented BDD automation, database validation, visual regression testing, Allure reporting, human-reviewed locator repair proposals, and Zephyr Cloud test execution publishing.
 
-- Developed a BDD automation framework using Playwright, TypeScript, Cucumber.js, and Page Object Model to validate booking workflows.
-- Implemented PostgreSQL persistence checks, API negative testing, and visual regression validation.
-- Built an AI-assisted locator diagnosis workflow using browser evidence, deterministic candidate filtering, and human-reviewed repair proposals.
-- Integrated Allure reporting, Docker-based environments, and GitHub Actions CI.
-- Integrated Zephyr Cloud REST API to publish automated test executions, successfully uploading and verifying three test results in an existing test cycle.
+## Repository
 
----
-
-**Project Status:** Implemented and locally verified, with successful live Zephyr Cloud execution reporting.
-
+GitHub: https://github.com/cjdaprogrammer/booking-ai-test-factory
